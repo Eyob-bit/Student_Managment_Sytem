@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="attendance.controllers.AdminDashboardController"
+            styleClass="dashboard">
+    
+    <!-- Top: Menu Bar -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Refresh" onAction="#handleRefresh"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                    <MenuItem text="Exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="Manage">
+                    <MenuItem text="Add Student" onAction="#handleAddStudent"/>
+                    <MenuItem text="Edit Student" onAction="#handleEditStudent"/>
+                    <MenuItem text="Delete Student" onAction="#handleDeleteStudent"/>
+                </Menu>
+                <Menu text="Reports">
+                    <MenuItem text="Attendance Report"/>
+                    <MenuItem text="Student Report"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- Welcome Section -->
+            <HBox styleClass="welcome-section">
+                <padding><Insets left="20" top="10" bottom="10"/></padding>
+                <Label fx:id="lblWelcome" styleClass="welcome-label"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Center: Main Content -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            
+            <!-- Dashboard Tab -->
+            <Tab text="📊 Dashboard">
+                <VBox spacing="25" styleClass="dashboard-content">
+                    <padding><Insets all="25"/></padding>
+                    
+                    <!-- Statistics Cards -->
+                    <HBox spacing="20" alignment="TOP_CENTER">
+                        <!-- Students Card -->
+                        <VBox styleClass="stat-card">
+                            <Label text="Total Students" styleClass="stat-label"/>
+                            <Label fx:id="lblTotalStudents" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        
+                        <!-- Courses Card -->
+                        <VBox styleClass="stat-card">
+                            <Label text="Total Courses" styleClass="stat-label"/>
+                            <Label fx:id="lblTotalCourses" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        
+                        <!-- Attendance Card -->
+                        <VBox styleClass="stat-card">
+                            <Label text="Today's Attendance" styleClass="stat-label"/>
+                            <Label fx:id="lblTodayAttendance" text="0%" styleClass="stat-value"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Quick Actions -->
+                    <VBox spacing="15">
+                        <Label text="Quick Actions" styleClass="section-title"/>
+                        <HBox spacing="15">
+                            <Button text="📋 Take Attendance" styleClass="action-button"/>
+                            <Button text="📄 Generate Report" styleClass="action-button"/>
+                            <Button text="📅 View Calendar" styleClass="action-button"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </Tab>
+            
+            <!-- Students Tab -->
+            <Tab text="👨‍🎓 Students">
+                <VBox spacing="15" styleClass="tab-content">
+                    <padding><Insets all="20"/></padding>
+                    
+                    <!-- Search Bar -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtSearch" 
+                                   promptText="Search by ID, name, email, or department..."
+                                   styleClass="search-field" 
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnRefresh" text="🔄 Refresh" 
+                                styleClass="action-button-small"/>
+                        <Button fx:id="btnAddStudent" text="➕ Add Student" 
+                                styleClass="action-button-small"/>
+                        <Button fx:id="btnEditStudent" text="✏️ Edit" 
+                                styleClass="action-button-small"/>
+                        <Button fx:id="btnDeleteStudent" text="🗑️ Delete" 
+                                styleClass="action-button-small delete-button"/>
+                    </HBox>
+                    
+                    <!-- Students Table -->
+                    <TableView fx:id="tblStudents" styleClass="data-table" 
+                               VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colStudentId" text="Student ID" 
+                                       styleClass="table-column"/>
+                            <TableColumn fx:id="colName" text="Name" 
+                                       styleClass="table-column"/>
+                            <TableColumn fx:id="colEmail" text="Email" 
+                                       styleClass="table-column"/>
+                            <TableColumn fx:id="colDepartment" text="Department" 
+                                       styleClass="table-column"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </Tab>
+            
+            <!-- Attendance Tab -->
+            <Tab text="📝 Attendance">
+                <Label text="Attendance Management - Coming Soon" 
+                       styleClass="coming-soon"/>
+            </Tab>
+            
+            <!-- Courses Tab -->
+            <Tab text="📚 Courses">
+                <Label text="Course Management - Coming Soon" 
+                       styleClass="coming-soon"/>
+            </Tab>
+            
+        </TabPane>
+    </center>
+    
+    <!-- Bottom: Footer -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <padding><Insets all="10"/></padding>
+            <Label text="University Attendance Tracking System v1.0 | © 2024"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

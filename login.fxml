@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20" 
+      xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="attendance.controllers.LoginController"
+      styleClass="login-container">
+    
+    <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+    
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="🏫 University Attendance System" 
+               styleClass="title-label"/>
+        <Label text="Track. Manage. Analyze." 
+               styleClass="subtitle-label"/>
+    </VBox>
+    
+    <!-- Login Form -->
+    <VBox spacing="15" styleClass="login-form">
+        <padding><Insets all="30"/></padding>
+        
+        <Label text="Sign In" styleClass="form-title"/>
+        
+        <!-- Username -->
+        <VBox spacing="5">
+            <Label text="Username" styleClass="input-label"/>
+            <TextField fx:id="txtUsername" 
+                       promptText="Enter username" 
+                       styleClass="form-field"/>
+        </VBox>
+        
+        <!-- Password -->
+        <VBox spacing="5">
+            <Label text="Password" styleClass="input-label"/>
+            <PasswordField fx:id="txtPassword" 
+                           promptText="Enter password" 
+                           styleClass="form-field"/>
+        </VBox>
+        
+        <!-- User Type -->
+        <VBox spacing="5">
+            <Label text="User Type" styleClass="input-label"/>
+            <ComboBox fx:id="cmbUserType" styleClass="form-field"/>
+        </VBox>
+        
+        <!-- Login Button -->
+        <Button fx:id="btnLogin" text="Login" 
+                styleClass="login-button" 
+                defaultButton="true"/>
+        
+        <!-- Progress Indicator -->
+        <ProgressIndicator fx:id="progressIndicator" 
+                           visible="false"
+                           styleClass="progress-indicator"/>
+        
+        <!-- Forgot Password -->
+        <HBox alignment="CENTER">
+            <Hyperlink fx:id="linkForgotPassword" 
+                       text="Forgot Password?" 
+                       styleClass="hyperlink"/>
+        </HBox>
+    </VBox>
+    
+    <!-- Footer -->
+    <Label text="University Attendance System v1.0 | © 2024" 
+           styleClass="footer-label"/>
+    
+</VBox>
